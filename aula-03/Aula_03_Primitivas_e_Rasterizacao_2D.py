@@ -1,269 +1,67 @@
-# Aula 03: Primitivas e rasterização 2D
+from PIL import Image, ImageDraw
 
-import numpy as np
-import matplotlib.pyplot as plt
-from PIL import Image
-from math import floor
+# 1. Crie uma tela e o horizonte.
+imagem = Image.new("RGB", (640, 420), "#C9F1EB")
+desenho = ImageDraw.Draw(imagem)
+desenho.rectangle((0, 175, 639, 419), fill="#167F9C")
+desenho.rectangle((0, 287, 639, 419), fill="#116582")
+desenho.ellipse((480, 41, 552, 113), fill="#FFD77D")
+# Ondas: segmentos de reta com comprimentos e posições diferentes.
+desenho.line([(35, 222), (112, 222)], fill="#83D5D4", width=4)
+desenho.line([(467, 245), (560, 245)], fill="#83D5D4", width=4)
+desenho.line([(24, 367), (86, 367)], fill="#4EB7C6", width=4)
+desenho.line([(523, 362), (604, 362)], fill="#4EB7C6", width=4)
 
-LARGURA, ALTURA = 48, 32
-FUNDO = (24, 40, 64)
-BRANCO = (240, 249, 255)
-AZUL = (86, 221, 201)
-AMARELO = (255, 195, 108)
-ROSA = (255, 104, 146)
+# 2. Três elipses sobrepostas compõem a ilha.
+desenho.ellipse((95, 278, 550, 393), fill="#1698A6")
+desenho.ellipse((118, 292, 528, 377), fill="#D19354")
+desenho.ellipse((118, 273, 528, 359), fill="#F2CB82")
+desenho.arc((139, 279, 505, 345), 15, 160, fill="#FFE5A8", width=4)
 
-def mostrar(img, titulo=""):
-    fig, ax = plt.subplots(figsize=(8, 5))
-    ax.imshow(img, interpolation="nearest", origin="upper")
-    h, w = img.shape[:2]
-    if w <= 12 and h <= 12:
-        ax.set_xticks(range(w))
-        ax.set_yticks(range(h))
-        ax.set_xticks(np.arange(-.5, w, 1), minor=True)
-        ax.set_yticks(np.arange(-.5, h, 1), minor=True)
-        ax.grid(which="minor", color="#52677c", linewidth=1)
-    ax.set(title=titulo, xlabel="x (coluna)", ylabel="y (linha)")
-    plt.show()
+# 3. O tronco é um polígono preenchido e levemente curvado.
+desenho.ellipse((283, 307, 389, 337), fill="#DBA761")
+tronco = [(294, 322), (304, 271), (315, 222), (329, 177),
+          (345, 136), (359, 105), (373, 110), (360, 148),
+          (346, 191), (334, 237), (324, 282), (322, 322)]
+desenho.polygon(tronco, fill="#955E39", outline="#71452F", width=3)
+desenho.line([(313, 316), (322, 267), (333, 220), (347, 175),
+              (364, 117)], fill="#D8A16B", width=5)
+# Pequenos segmentos marcam as fibras do tronco.
+for p1, p2 in [((306, 294), (319, 299)), ((313, 262), (326, 267)),
+               ((321, 232), (335, 236)), ((331, 202), (345, 207)),
+               ((341, 172), (354, 177)), ((353, 144), (365, 149))]:
+    desenho.line([p1, p2], fill="#71452F", width=3)
 
-def mini_tela():
-    mini = np.zeros((6, 8, 3), dtype=np.uint8)
-    mini[:] = FUNDO
-    return mini
-
-mini = mini_tela()
-print(mini.shape)
-mostrar(mini, "6 linhas, 8 colunas")
-
-mini = mini_tela()
-mini[2, 5] = ROSA
-mostrar(mini, "Pixel (5, 2)")
-
-# Complete: mini[y, x] = AMARELO
-# mostrar(mini, "Minha alteração")
-
-def tela():
-    img = np.empty((ALTURA, LARGURA, 3), dtype=np.uint8)
-    img[:] = FUNDO
-    return img
-
-def ponto(img, x, y, cor):
-    h, w = img.shape[:2]
-    if 0 <= x < w and 0 <= y < h:
-        img[y, x] = cor
-        return True
-    return False
-
-mini = mini_tela()
-print(ponto(mini, 5, 3, ROSA))  # True
-print(ponto(mini, 8, 3, ROSA))  # False: x máximo é 7
-mostrar(mini, "Um ponto válido")
-
-mini = mini_tela()
-for x in range(1, 7):
-    mini[3, x] = AZUL
-mostrar(mini, "Linha horizontal")
-
-mini = mini_tela()
-for y in range(1, 5):
-    mini[y, 5] = AZUL
-mostrar(mini, "Linha vertical")
-
-# mini = mini_tela()
-# Escreva os dois laços e chame mostrar(mini).
-
-x0, y0 = 2, 2
-x1, y1 = 8, 5
-dx = x1 - x0
-dy = y1 - y0
-n = max(abs(dx), abs(dy))
-print("dx:", dx, "dy:", dy, "passos:", n)
-print("incrementos:", dx/n, dy/n)
-
-img = np.zeros((8, 12, 3), dtype=np.uint8)
-img[:] = FUNDO
-for i in range(n + 1):
-    x = x0 + i * dx / n
-    y = y0 + i * dy / n
-    px = floor(x + 0.5)
-    py = floor(y + 0.5)
-    print(f"{i}: ({x:.1f}, {y:.1f}) -> ({px}, {py})")
-    ponto(img, px, py, AMARELO)
-mostrar(img, "Segmento DDA")
-
-def pixels_dda(x0, y0, x1, y1):
-    dx = x1 - x0
-    dy = y1 - y0
-    n = max(abs(dx), abs(dy))
-    if n == 0:
-        return [(x0, y0)]
-
-    pixels = []
-    for i in range(n + 1):
-        x = x0 + i * dx / n
-        y = y0 + i * dy / n
-        px = floor(x + 0.5)
-        py = floor(y + 0.5)
-        pixels.append((px, py))
-    return pixels
-
-def linha(img, x0, y0, x1, y1, cor):
-    for x, y in pixels_dda(x0, y0, x1, y1):
-        ponto(img, x, y, cor)
-
-linhas = tela()
-linha(linhas, 2, 2, 8, 5, AMARELO)
-linha(linhas, 10, 10, 42, 22, AZUL)
-linha(linhas, 42, 3, 10, 25, ROSA)
-linha(linhas, 1, 28, 46, 28, BRANCO)
-linha(linhas, 46, 2, 46, 25, BRANCO)
-mostrar(linhas, "Vários segmentos com a mesma função")
-
-# Confira sua previsão e desenhe aqui.
-
-mini = mini_tela()
-for y in range(1, 4):
-    for x in range(2, 6):
-        mini[y, x] = AZUL
-mostrar(mini, "Retângulo 4 × 3")
-
-mini2 = mini_tela()
-mini2[1:4, 2:6] = AZUL
-print("Resultados iguais?", np.array_equal(mini, mini2))
-mostrar(mini2, "Preenchimento com fatiamento")
-
-def retangulo(img, x, y, w, h, cor, preenchido=False):
-    if w <= 0 or h <= 0:
-        return
-    if preenchido:
-        altura, largura = img.shape[:2]
-        x0, x1 = max(0, x), min(largura, x + w)
-        y0, y1 = max(0, y), min(altura, y + h)
-        if x0 < x1 and y0 < y1:
-            img[y0:y1, x0:x1] = cor
-    else:
-        linha(img, x, y, x+w-1, y, cor)
-        linha(img, x, y+h-1, x+w-1, y+h-1, cor)
-        linha(img, x, y, x, y+h-1, cor)
-        linha(img, x+w-1, y, x+w-1, y+h-1, cor)
-
-retangulos = tela()
-retangulo(retangulos, 4, 5, 15, 12, AZUL)
-retangulo(retangulos, 25, 5, 15, 12, ROSA, True)
-mostrar(retangulos, "Contorno e preenchimento")
-
-# Experimente novos valores de x, y, w e h.
-
-mini = np.zeros((9, 12, 3), dtype=np.uint8)
-mini[:] = FUNDO
-cx, cy, r = 5, 4, 3
-for y in range(cy-r, cy+r+1):
-    for x in range(cx-r, cx+r+1):
-        d2 = (x-cx)**2 + (y-cy)**2
-        if d2 <= r*r:
-            ponto(mini, x, y, AMARELO)
-mostrar(mini, "Disco: pontos dentro do raio")
-
-def circulo(img, cx, cy, r, cor, preenchido=False):
-    if r < 0:
-        raise ValueError("Raio deve ser não negativo")
-    limite_interno = max(0, r - 0.5)**2
-    limite_externo = (r + 0.5)**2
-    for y in range(cy-r, cy+r+1):
-        for x in range(cx-r, cx+r+1):
-            d2 = (x-cx)**2 + (y-cy)**2
-            if preenchido:
-                acende = d2 <= r*r
-            else:
-                acende = limite_interno <= d2 <= limite_externo
-            if acende:
-                ponto(img, x, y, cor)
-
-circulos = tela()
-circulo(circulos, 13, 15, 9, AMARELO)
-circulo(circulos, 35, 15, 9, ROSA, True)
-mostrar(circulos, "Contorno circular e disco")
-
-# Teste dois raios diferentes.
-
-MAR = (28, 111, 170)
-ESPUMA = (130, 214, 229)
-AREIA = (246, 211, 141)
-AREIA_SOMBRA = (217, 170, 95)
-TRONCO = (139, 90, 52)
-TRONCO_LUZ = (193, 135, 78)
-FOLHA = (37, 116, 59)
-FOLHA_LUZ = (88, 178, 83)
-COCO = (103, 62, 39)
-
-cena = tela()
-cena[:] = MAR
-linha(cena, 3, 12, 12, 12, ESPUMA)
-linha(cena, 34, 18, 44, 18, ESPUMA)
-linha(cena, 1, 27, 6, 27, ESPUMA)
-mostrar(cena, "1. Mar e ondas")
-
-faixas = [
-    (20, 16, 31),
-    (21, 11, 36),
-    (22, 8, 39),
-    (23, 6, 41),
-    (24, 5, 42),
-    (25, 5, 42),
-    (26, 7, 40),
-    (27, 10, 37),
-    (28, 15, 32)
-]
-for y, inicio, fim in faixas:
-    linha(cena, inicio, y, fim, y, AREIA)
-linha(cena, 15, 28, 32, 28, AREIA_SOMBRA)
-mostrar(cena, "2. Ilha de areia")
-
-linha(cena, 23, 24, 26, 9, TRONCO)
-linha(cena, 24, 24, 27, 9, TRONCO)
-linha(cena, 25, 24, 29, 9, TRONCO_LUZ)
-mostrar(cena, "3. Tronco do coqueiro")
-
+# 4. Folhas largas com pontas e recortes; todos os polígonos saem da copa.
 folhas = [
-    ((27, 9), (18, 6), (10, 10)),
-    ((27, 9), (20, 2), (15, 3)),
-    ((27, 9), (30, 2), (36, 3)),
-    ((27, 9), (36, 6), (43, 10)),
-    ((27, 9), (17, 11), (12, 16)),
-    ((27, 9), (35, 12), (39, 17))
+    ([(361,113),(330,92),(296,79),(256,79),(220,93),(194,117),
+       (175,148),(201,130),(213,133),(231,115),(246,119),(266,105),
+       (284,111),(307,101),(328,111)], "#276F4C", [(360,113),(308,95),(263,92),(220,110),(184,140)]),
+    ([(362,111),(343,76),(315,47),(277,29),(242,29),(220,35),
+       (255,41),(263,51),(283,54),(292,67),(313,74),(317,89),(343,112)], "#409451",
+      [(361,110),(318,64),(277,43),(232,35)]),
+    ([(365,111),(361,78),(369,46),(391,23),(423,12),(410,32),
+       (415,43),(397,55),(401,67),(386,82),(391,98),(371,119)], "#288452",
+      [(366,112),(379,68),(410,22)]),
+    ([(370,112),(406,73),(442,54),(480,53),(516,67),(550,98),
+       (513,83),(500,88),(476,74),(455,83),(433,80),(416,95),(397,95),(380,119)], "#398F50",
+      [(371,113),(427,78),(477,65),(540,92)]),
+    ([(369,119),(409,116),(447,129),(480,155),(499,193),(470,169),
+       (457,168),(440,150),(426,155),(408,138),(392,142),(372,132)], "#226E4B",
+      [(374,123),(420,129),(462,151),(493,185)]),
+    ([(356,117),(320,123),(281,142),(258,172),(246,201),(268,180),
+       (282,176),(298,158),(311,160),(328,144),(344,145),(363,130)], "#3E9658",
+      [(357,123),(315,140),(280,166),(252,194)])
 ]
-for a, b, c in folhas:
-    linha(cena, *a, *b, FOLHA)
-    linha(cena, *b, *c, FOLHA)
-    linha(cena, a[0], a[1]+1, b[0], b[1]+1, FOLHA_LUZ)
-    linha(cena, b[0], b[1]+1, c[0], c[1]+1, FOLHA_LUZ)
-mostrar(cena, "4. Folhas do coqueiro")
+for contorno, cor, nervura in folhas:
+    desenho.polygon(contorno, fill=cor)
+    desenho.line(nervura, fill="#83BE65", width=3)
 
-circulo(cena, 24, 10, 1, COCO, True)
-circulo(cena, 29, 10, 1, COCO, True)
-circulo(cena, 27, 13, 1, COCO, True)
-ponto(cena, 24, 9, TRONCO_LUZ)
-ponto(cena, 29, 9, TRONCO_LUZ)
-ponto(cena, 27, 12, TRONCO_LUZ)
-mostrar(cena, "5. Ilha com coqueiro e cocos")
+# 5. Três cocos grandes e arredondados ficam à frente das folhas.
+for caixa in [(332, 112, 361, 145), (365, 111, 395, 144), (350, 136, 379, 165)]:
+    desenho.ellipse(caixa, fill="#75452E", outline="#4F3027", width=3)
+    x0, y0, x1, y1 = caixa
+    desenho.ellipse((x0+6, y0+5, x0+15, y0+12), fill="#C18B50")
+    desenho.point((x1-7, y1-8), fill="#D6AA71")
 
-# Personalize a cena antes de exportar.
-
-assert pixels_dda(2, 2, 8, 5)[0] == (2, 2)
-assert pixels_dda(2, 2, 8, 5)[-1] == (8, 5)
-assert pixels_dda(4, 4, 4, 4) == [(4, 4)]
-assert pixels_dda(8, 5, 2, 2) == pixels_dda(2, 2, 8, 5)[::-1]
-teste = tela()
-retangulo(teste, 3, 4, 6, 5, BRANCO, True)
-assert np.count_nonzero(np.any(teste != FUNDO, axis=2)) == 30
-
-Image.fromarray(cena).save("cena_primitivas.png")
-with Image.open("cena_primitivas.png") as arquivo:
-    reaberta = np.array(arquivo.convert("RGB"))
-assert reaberta.shape == (32, 48, 3)
-assert np.array_equal(cena, reaberta)
-print("PNG verificado:", reaberta.shape)
-
-desafio = tela()
-# Complete usando retangulo, circulo e linha.
-# mostrar(desafio, "Desafio")
-# Image.fromarray(desafio).save("desafio_primitivas.png")
+imagem.save("ilha.png")
