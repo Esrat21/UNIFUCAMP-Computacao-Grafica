@@ -8,10 +8,7 @@ from time import perf_counter
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageFilter
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def ampliar(imagem, vezes):
     """Aumenta sem suavizar, para enxergar cada pixel."""
@@ -483,29 +480,3 @@ display(comparacao)
 opcoes = {"caixa": Image.Resampling.BOX, "triangular": Image.Resampling.BILINEAR, "Lanczos": Image.Resampling.LANCZOS}
 versoes = [np.array(para_imagem(grande).resize((LARGURA, ALTURA), f)) / 255 for f in opcoes.values()]
 mostrar([recortar(v, RECORTES["chão longe"]) for v in versoes], list(opcoes), altura=2.6)
-
-# Gabarito
-
-# Exercício 1
-# a) (3 x telhado + 1 x céu) / 4: vermelho 0,8; verde (0,9 + 0,9) / 4 = 0,45; azul (0,6 + 1) / 4 = 0,4
-conferir_papel((.8, .45, .4), (.8, .75, .8), (.8, .6, .6))
-
-# Exercício 2
-def minha_reduzir(cor, k):
-    h, w = cor.shape[0] // k, cor.shape[1] // k
-    return cor[:h*k, :w*k].reshape(h, k, w, k, 3).mean(axis=(1, 3))
-
-testar(minha_reduzir)
-
-# Exercício 3
-conferir_fila("PPBBPPBB")
-
-# Cada listra parece ter 2 pixels. São 2 x 3 = 6 texels, três vezes a largura verdadeira.
-# Com a média dos 3 texels de cada pixel, o contraste cai em vez de inventar listras largas:
-valores = np.array([0 if c == "P" else 1 for c in texels])
-print("média de cada pixel:", valores.reshape(8, 3).mean(axis=1).round(2))
-
-# Exercício 4: a copa da árvore da direita, onde há borda inclinada sobre o céu e sobre o piso
-comparacao = lado_a_lado(sem, com, (212, 58, 318, 118))
-comparacao.save("comparacao.png")
-display(comparacao)
