@@ -8,10 +8,7 @@ from time import perf_counter
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def mostrar(imagens, titulos=None, lado=4):
     """Mostra imagens lado a lado, sem suavizar. Aceita tabelas de 0 a 1 e imagens do Pillow."""
@@ -611,66 +608,3 @@ for nome, topo, base in (("no fundo", 110, 125), ("no meio", 150, 190), ("perto"
 quadros = [chao_comprido(480, 300, 1.6 + .02 * sin(2 * pi * i / 12)) for i in range(12)]
 quadros[0].save("cintila.gif", save_all=True, append_images=quadros[1:], duration=120, loop=0)
 print("Abra cintila.gif: a câmera sobe e desce 2 centímetros, como a cabeça de quem anda.")
-
-# Gabarito
-
-# Exercício 1
-# a) coluna int(0,1 x 4) = 0, linha int(0,1 x 4) = 0: A
-# b) coluna int(2,4) = 2, linha int(0,7 x 4) = int(2,8) = 2: K
-# c) coluna int(3,6) = 3, linha int(0,9 x 4) = 3: P
-# d) 1,35 vira 0,35: coluna int(1,4) = 1, linha int(0,4 x 4) = 1: F
-conferir_letras(["A", "K", "P", "F"])
-
-# Exercício 2
-def minha_amostra(textura, uv):
-    h, w = textura.shape[:2]
-    colunas = ((uv[:, 0] % 1) * w).astype(int)
-    linhas = (((1 - uv[:, 1]) % 1) * h).astype(int)
-    return textura[linhas, colunas]
-
-testar_amostra(minha_amostra)
-
-# Exercício 3
-# a) 0,5 x 0 + 0,5 x 1 = 0,5
-# b) u/w: 0,5 x 0/1 + 0,5 x 1/3 = 1/6.   1/w: 0,5 x 1/1 + 0,5 x 1/3 = 2/3
-# c) 1/6 dividido por 2/3 = 1/4
-conferir_meio(.5, 1 / 6, 2 / 3, 1 / 4)
-
-# Exercício 4
-LATERAL = [(0, 0), (.5, 0), (.5, 1), (0, 1)]
-TAMPA = [(.5, 0), (1, 0), (1, 1), (.5, 1)]
-conferir_uv(LATERAL, TAMPA)
-display(foto_da_caixa([LATERAL] * 4 + [TAMPA] * 2, folha_do_caixote()))
-
-# Exercício 5
-# em cima: 0,75 x 0,2 + 0,25 x 0,6 = 0,3.   embaixo: 0,75 x 0,4 + 0,25 x 0,8 = 0,5.   meio: 0,4
-conferir_bilinear(.3, .5, .4)
-
-# Exercício 6: a imagem tem 2 casas de 0,4 metro, então cobre 0,8 metro
-conferir([("largura", 10 / .8, 12.5), ("profundidade", 8 / .8, 10)])
-
-# Desafio: uma solução. A caixa tem 1,0 x 1,5 x 0,5; a folha tem 160 x 160 texels.
-def folha_do_suco():
-    imagem = Image.new("RGB", (160, 160), "#F4EFE2")
-    d = ImageDraw.Draw(imagem)
-    d.rectangle((0, 40, 79, 159), fill="#F2B632")                                    # frente: 80 x 120
-    d.ellipse((16, 62, 64, 110), fill="#E8742C"); d.ellipse((24, 68, 36, 80), fill="#F6A35C")
-    d.polygon([(40, 62), (46, 50), (62, 48), (54, 60)], fill="#2F7D4F")
-    for y, x1 in ((124, 66), (134, 52), (144, 60)): d.rectangle((14, y, x1, y + 4), fill="#7A3B12")
-    d.rectangle((80, 40, 119, 159), fill="#E09B1F")                                  # lado: 40 x 120
-    for y in range(56, 150, 10): d.line((86, y, 113 - (y * 7) % 17, y), fill="#7A3B12", width=2)
-    d.rectangle((0, 0, 79, 39), fill="#C8321F"); d.ellipse((30, 10, 50, 30), fill="#F4EFE2")   # tampa: 80 x 40
-    return de_imagem(imagem)
-
-def regiao(x0, y0, x1, y1, n=160):
-    """De texels (linha 0 em cima) para os quatro cantos em (u, v)."""
-    return [(x0 / n, 1 - y1 / n), (x1 / n, 1 - y1 / n), (x1 / n, 1 - y0 / n), (x0 / n, 1 - y0 / n)]
-
-frente, lado_, tampa = regiao(0, 40, 80, 160), regiao(80, 40, 120, 160), regiao(0, 0, 80, 40)
-q = Quadro(480, 360, CEU)
-olho = (1.6, 1.5, 3.4)
-camera, projecao = olhar(olho, (0, .65, 0)), perspectiva(36, 480 / 360, .5, 30)
-v, faces = cubo()
-desenhar(q, *retangulo((-2, 0, 1.5), (4, 0, 0), (0, 0, -5)), camera, projecao, olho, LUZ, uv=repetir(2, 2.5), textura=madeira(), linear=True, ka=.4, kd=.6)
-desenhar(q, aplicar(translacao(0, .75, 0) @ escala(1, 1.5, .5), v), faces, camera, projecao, olho, LUZ, uv=[frente, frente, lado_, lado_, tampa, tampa], textura=folha_do_suco(), ka=.35, kd=.7)
-mostrar([folha_do_suco(), q.imagem()], ["a folha", "a embalagem"], lado=5)
