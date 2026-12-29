@@ -7,10 +7,7 @@ from math import cos, sin, tan, radians, pi
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 # Aula 5: transformações no espaço
 def translacao(tx, ty, tz):
@@ -368,45 +365,3 @@ def conferir_revisao(respostas):
             print(f"aula {k} | reveja este ponto")
 
 conferir_revisao([r1, r2, r3, r4, r5, r6, r7, r8, r9])
-
-# Gabarito
-
-# Exercício 1
-# a) (-0.5, 0.5, 0.5) -> mundo (0, 2, 1) -> câmera (0, 2, -4) -> (0, 0.5) -> pixel (160, 60)
-# b) (0.5, -0.5, -0.5) -> mundo (2, 0, -1) -> câmera (2, 0, -6) -> x = 2 / 6 / (4/3) = 0.25 -> pixel (200, 120)
-M = translacao(1, 1, 0) @ escala(2, 2, 2)
-vertices, faces = cubo()
-conferir_pixel("a", (160, 60), 3)
-conferir_pixel("b", (200, 120), 5)
-
-# Exercício 2: a outra lateral é (4, 5, 2, 1) e a traseira é (5, 3, 0, 2).
-# Vale começar por qualquer vértice, desde que a volta seja a mesma: (1, 4, 5, 2) também serve.
-v, _ = casco()
-print(conferir_malha("casco", v, [(0, 1, 2), (3, 5, 4), (3, 4, 1, 0), (4, 5, 2, 1), (5, 3, 0, 2)]) or "casco sem problemas")
-
-# Exercício 3
-# rampa: a face 3 estava em ordem horária. O certo é (0, 1, 4).
-# torre: a translação foi multiplicada pela escala. Primeiro a escala, depois a translação.
-# pirâmide: a escala -1.5 espelhava a malha e virava as normais para dentro.
-v, faces = rampa()
-faces[3] = (0, 1, 4)
-corrigida = [
-    ("rampa",    (v, faces), translacao(1.5, 0, 1),                           (.17, .42, .69)),
-    ("torre",    cubo(),     translacao(-1.5, 1.5, 0) @ escala(1, 3, 1),      (.78, .20, .12)),
-    ("pirâmide", piramide(), translacao(.5, 0, -1.5) @ escala(1.5, 1.5, 1.5), (.54, .35, .10)),
-]
-passou = conferir_cena(corrigida, OLHO, ALVO, CAMPO)
-display(aramado(corrigida, OLHO, ALVO, CAMPO))
-
-# Revisão
-conferir_revisao([
-    230400,          # 320 * 240 * 3
-    (30, 12),        # a linha vem primeiro: img[y, x]
-    3,               # sobe 4 em 8, então meio pixel por coluna
-    (11, 2),         # primeiro dobra, (6, 2), depois soma 5 em x
-    (1, 0, 0),       # quem estava na frente vai para a direita
-    (0, 0, 1),       # anti-horária para quem olha de frente, então aponta para quem olha
-    (.5, .25),       # divide por 4, a distância até a câmera
-    (1, 0, -5),      # a câmera anda para a origem e leva o mundo junto
-    (160, 120),      # o meio da imagem
-])
