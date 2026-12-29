@@ -7,10 +7,7 @@ from math import cos, sin, radians
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def mostrar(formas, largura, altura, passo=50):
     """Desenha formas em papel quadriculado, com o y para baixo.
@@ -280,7 +277,8 @@ for i in range(12):
 
 quadros[0].save("moinho.gif", save_all=True, append_images=quadros[1:], duration=80, loop=0)
 
-print("Abra o arquivo moinho.gif para ver a animação.")
+from IPython.display import Image as Animacao
+display(Animacao("moinho.gif"))
 
 # Desafio para entregar
 
@@ -298,31 +296,3 @@ M = translacao(520, 228) @ escala(0.42, 0.42)
 (x, y), = aplicar(np.linalg.inv(M), [(520, 200)])
 print(f"em coordenadas locais: ({x:.0f}, {y:.0f})")
 print("acertou a torre" if -28 <= x <= 28 and -150 <= y <= 0 else "errou")
-
-# Gabarito
-
-# Exercício 1
-a = [(60, 30), (90, 30), (60, 50)]
-b = [(20, 20), (80, 20), (20, 60)]
-c = [(-10, 10), (-10, 40), (-30, 10)]
-conferir_papel(a, b, c)
-
-# Exercício 2: a matriz da direita age primeiro
-def em_torno(cx, cy, M):
-    return translacao(cx, cy) @ M @ translacao(-cx, -cy)
-
-testar(em_torno)
-mostrar([(quadrado, "#8A8A8A"), (aplicar(em_torno(190, 90, rotacao(25)), quadrado), "#167F9C")], 300, 250)
-
-# Exercício 3: um quarto moinho de seis pás
-solucao = imagem.copy()
-desenho = ImageDraw.Draw(solucao)
-desenhar_moinho(desenho, translacao(560, 400) @ escala(0.6, 0.6), angulo=10, quantas=6)
-display(solucao)
-
-# Item 3: lado a lado, normal e espelhado
-par = Image.new("RGB", (560, 320), "#CFE8F3")
-desenho = ImageDraw.Draw(par)
-desenhar_moinho(desenho, translacao(140, 300), angulo=20)
-desenhar_moinho(desenho, translacao(420, 300) @ escala(-1, 1), angulo=20)
-display(par)
