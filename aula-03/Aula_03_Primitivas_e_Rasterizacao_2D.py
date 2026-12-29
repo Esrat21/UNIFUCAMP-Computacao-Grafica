@@ -7,10 +7,7 @@ from math import floor
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def ampliar(imagem, vezes):
     """Aumenta sem suavizar, para enxergar cada pixel."""
@@ -315,35 +312,3 @@ def conferir(imagem_final, arquivo):
     print("Arquivo conferido.", int(np.count_nonzero(mudou)), "pixels diferentes da ilha original.")
 
 conferir(minha_ilha, "minha_ilha.png")
-
-# Gabarito
-
-# Exercício 1
-def dda(a, b):
-    dx = b[0] - a[0]
-    dy = b[1] - a[1]
-    n = max(abs(dx), abs(dy))
-    if n == 0:                    # os dois pontos são iguais: evita dividir por zero
-        return [a]
-    pixels = []
-    for i in range(n + 1):        # n passos, n + 1 pixels
-        x = a[0] + i * dx / n
-        y = a[1] + i * dy / n
-        pixels.append((floor(x + 0.5), floor(y + 0.5)))
-    return pixels
-
-testar(dda)
-
-# Exercício 2: 200 - 60 = 140, 100 - 60 = 40, 200 + 60 = 260, 100 + 60 = 160
-imagem_circulo = Image.new("RGB", (400, 200), "#FFF4D6")
-ImageDraw.Draw(imagem_circulo).ellipse((140, 40, 260, 160), fill="#C8321F", outline="#1C1C1C", width=4)
-display(imagem_circulo)
-
-# Exercício 3
-com_barco = imagem.copy()
-desenho = ImageDraw.Draw(com_barco)
-desenho.line([(108, 245), (108, 165)], fill="#4F3027", width=5)                       # mastro
-desenho.polygon([(114, 168), (114, 236), (160, 236)], fill="#FFFFFF")                  # vela
-desenho.polygon([(50, 245), (170, 245), (148, 270), (72, 270)], fill="#C8321F")        # casco por último, cobre a base do mastro
-conferir(com_barco, "ilha_com_barco.png")
-display(com_barco)
