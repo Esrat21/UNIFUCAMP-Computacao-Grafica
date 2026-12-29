@@ -2,7 +2,7 @@
 
 # Aula 02: Pixels e imagens em Python
 
-# 1. Prepare o ambiente
+# Parte 1: prepare o ambiente
 
 from pathlib import Path
 
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
 
-BASE = Path("paisagem_original.png")
+BASE = Path("imagens/paisagem_original.png")
 SAIDA = Path("paisagem_editada.png")
 
 def mostrar(imagem, titulo="", ax=None):
@@ -24,7 +24,7 @@ def mostrar(imagem, titulo="", ax=None):
     if novo:
         plt.show()
 
-# 2. A primeira matriz
+# Parte 2: a primeira matriz
 
 cinza = np.array([
     [  0,  64, 128, 192, 255],
@@ -44,9 +44,10 @@ print(cinza[0, 4], cinza[2, 1])
 quase_branco = np.array([250], dtype=np.uint8)
 print(quase_branco + 10)   # 250 + 10 = 260, mas 260 não cabe em 8 bits
 
-# 3. Abra a paisagem
+# Parte 3: abra a paisagem
 
 if not BASE.exists():
+    BASE.parent.mkdir(exist_ok=True)
     paisagem = Image.new("RGB", (48, 32), (24, 40, 64))
     desenho = ImageDraw.Draw(paisagem)
     desenho.ellipse((34, 2, 44, 12), fill=(255, 195, 108))
@@ -65,7 +66,7 @@ print("NumPy: ", img.shape)       # (altura, largura, canais)
 
 mostrar(img, "paisagem original")
 
-# 4. Leia um pixel
+# Parte 4: leia um pixel
 
 x, y = 5, 3
 print(img[y, x])          # três números: vermelho, verde, azul
@@ -82,7 +83,7 @@ print("vermelho:", vermelho, "verde:", verde, "azul:", azul)
 # Esta parte falha de propósito, por isso fica comentada:
 # print(img[39, 7])   # o sol está em x=39, y=7, então o certo é img[7, 39]
 
-# 5. Separe os canais
+# Parte 5: separe os canais
 
 fig, eixos = plt.subplots(2, 2, figsize=(9, 6.4))
 mostrar(img, "RGB", eixos[0, 0])
@@ -94,7 +95,7 @@ for ax in eixos.flat:
 fig.tight_layout()
 plt.show()
 
-# 6. Mude um pixel e uma região
+# Parte 6: mude um pixel e uma região
 
 teste = img            # não é cópia: é outro nome para a mesma matriz
 print(teste is img)
@@ -124,7 +125,7 @@ moldura = img.copy()
 
 mostrar(moldura, "moldura")
 
-# 7. Salve e confira
+# Parte 7: salve e confira
 
 Image.fromarray(editada).save(SAIDA)
 
@@ -148,7 +149,7 @@ with Image.open("teste.jpg") as arquivo:
 diferentes = int(np.count_nonzero(np.any(jpeg != editada, axis=2)))
 print(diferentes, "de", img.shape[0] * img.shape[1], "pixels ficaram diferentes")
 
-# 8. Uma conta na imagem inteira
+# Parte 8: uma conta na imagem inteira
 
 negativo = 255 - img
 escura = img // 2
@@ -179,41 +180,7 @@ noite = img.copy()
 
 mostrar(noite, "canto mais escuro")
 
-# 9. Desafio para entregar
+# Desafio para entregar
 
 desafio = img.copy()
 # Escreva aqui
-
-# Gabarito
-
-# Exercício 1
-print("sol:    ", img[7, 39])
-print("estrada:", img[28, 30])
-
-# Exercício 2
-moldura = img.copy()
-branco = (255, 255, 255)
-moldura[0, :] = branco
-moldura[-1, :] = branco
-moldura[:, 0] = branco
-moldura[:, -1] = branco
-mostrar(moldura, "moldura")
-print(int(np.count_nonzero(np.any(moldura != img, axis=2))), "pixels: 2 x 48 + 2 x 32 - 4 cantos contados duas vezes")
-
-# Exercício 3
-noite = img.copy()
-noite[0:10, 0:20] = noite[0:10, 0:20] // 2
-mostrar(noite, "canto mais escuro")
-
-# Desafio
-desafio = img.copy()
-desafio[5, 4] = (255, 220, 70)
-desafio[18:23, 29:38] = (168, 118, 255)
-Image.fromarray(desafio).save("paisagem_desafio.png")
-
-with Image.open("paisagem_desafio.png") as arquivo:
-    conferida = np.array(arquivo.convert("RGB"))
-alterados = int(np.count_nonzero(np.any(conferida != img, axis=2)))
-print(alterados, "pixels alterados")
-assert alterados == 46
-mostrar(desafio, "desafio")

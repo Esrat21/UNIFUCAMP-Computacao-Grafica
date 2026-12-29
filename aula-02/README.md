@@ -6,10 +6,10 @@ Abrir uma imagem de 48 × 32 pixels, ler os números, mudar 61 pixels e salvar o
 
 | Arquivo | O que é |
 |---|---|
-| [Caderno da aula](Aula_02_Pixels_em_Python.ipynb) | Código, exercícios e gabarito. Abre no Google Colab |
+| [Caderno da aula](Aula_02_Pixels_em_Python.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
 | [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
 | [Código em arquivo único](Aula_02_Pixels_em_Python.py) | Para executar no terminal |
-| [Imagem da prática](paisagem_original.png) | 48 × 32 pixels |
+| [Imagens](imagens) | A paisagem original, de 48 × 32 pixels, e o resultado |
 
 ## Executar no seu computador
 
