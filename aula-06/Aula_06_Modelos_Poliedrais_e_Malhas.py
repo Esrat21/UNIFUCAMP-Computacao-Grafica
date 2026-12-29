@@ -8,10 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from PIL import Image, ImageDraw, ImageFont
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 EIXO_X, EIXO_Y, EIXO_Z = "#C8321F", "#2F7D4F", "#2B6CB0"
 
@@ -407,29 +404,3 @@ volta = [(1 + .35 * cos(2 * pi * i / 12), .35 + .35 * sin(2 * pi * i / 12)) for 
 pneu = soldar(*revolucao(volta, 24))
 conferir_malha(*pneu)
 display(ver([(*pneu, "#5C6B73")], centro=(0, .3, 0), tamanho=2.8, eixos=0, subida=35))
-
-# Gabarito
-
-# Exercício 1
-def piramide():
-    """Base 1 x 1 em y = 0, altura 1."""
-    v = np.array([(-.5, 0, .5), (.5, 0, .5), (.5, 0, -.5), (-.5, 0, -.5), (0, 1, 0)])
-    return v, [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
-
-conferir_piramide(piramide()[1])
-conferir_malha(*piramide())
-display(ver([(*piramide(), "#C8321F")], centro=(0, .45, 0), tamanho=2, eixos=0))
-
-# Exercício 2
-conferir_normal((2, 0, 0), (1, 2, -1), (0, 2, 4))
-
-# Exercício 3
-galpao = [(0, 1, 2, 3, 4),      # frente
-          (5, 6, 1, 0),         # chão
-          (6, 5, 9, 8, 7),      # trás
-          (1, 6, 7, 2),         # direita
-          (2, 7, 8, 3),         # telhado da direita
-          (3, 8, 9, 4),         # telhado da esquerda
-          (5, 0, 4, 9)]         # esquerda
-conferir_malha(vg, galpao)
-display(ver([(vg, galpao, "#93A8B0")], centro=(0, .9, 0), tamanho=4, eixos=0, so_frente=True, giro=20))
