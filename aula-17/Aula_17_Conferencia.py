@@ -4,7 +4,7 @@
 
 import sys
 
-ARQUIVO = sys.argv[1] if len(sys.argv) > 1 else "Aula_17_Cena_do_Professor.ipynb"      # python Aula_17_Conferencia.py trabalho.ipynb
+ARQUIVO = sys.argv[1] if len(sys.argv) > 1 else "trabalho.ipynb"      # python Aula_17_Conferencia.py trabalho.ipynb
 
 # Os nomes que ele procura
 
@@ -19,7 +19,7 @@ IMAGEM_FINAL, COMPARACAO = "imagem_final.png", "comparacao.png"
 
 from math import tan, radians
 from time import perf_counter, time
-import contextlib, io, json, os, pathlib, re, traceback, urllib.request
+import contextlib, io, json, os, pathlib, re, traceback
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -117,14 +117,9 @@ def conferir_malha(nome, v, faces):
     return problemas
 
 # 1. Buscar e executar
-ENDERECO = "https://raw.githubusercontent.com/Esrat21/UNIFUCAMP-Computacao-Grafica/main/aula-17/"
-
 def buscar(nome):
-    """Procura o arquivo na pasta. O exemplo do professor também pode vir da internet."""
+    """Procura o arquivo na pasta."""
     caminho = pathlib.Path(nome)
-    if not caminho.exists() and nome.startswith("Aula_17"):
-        with contextlib.suppress(Exception):
-            caminho.write_bytes(urllib.request.urlopen(ENDERECO + nome, timeout=20).read())
     if not caminho.exists():
         print(f"PROBLEMA | não achei {nome} nesta pasta: {pathlib.Path.cwd()}")
         return None
