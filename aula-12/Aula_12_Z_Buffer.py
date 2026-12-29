@@ -8,10 +8,7 @@ from time import perf_counter
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def ampliar(imagem, vezes):
     """Aumenta sem suavizar, para enxergar cada pixel."""
@@ -472,62 +469,3 @@ def desenhar_linha(q, a, b, cor=(.11, .11, .11), folga=0):
 
 minha_cena = Quadro(480, 320)
 minha_cena.imagem().save("minhas_linhas.png")
-
-# Gabarito
-
-# Exercício 1: a ordem não muda o resultado
-conferir_papel(["AAAALLL",
-                "AAAALLL",
-                "AAAALLL",
-                "AAA..LL",
-                "AA....L",
-                "A......"])
-
-# Exercício 2
-def meu_triangulo(q, tela, cor):
-    for y in range(q.altura):
-        for x in range(q.largura):
-            p0, p1, p2 = pesos(tela, x + .5, y + .5)
-            if p0 < 0 or p1 < 0 or p2 < 0:
-                continue
-            z = p0 * tela[0][2] + p1 * tela[1][2] + p2 * tela[2][2]
-            if z < q.z[y, x]:
-                q.z[y, x] = z          # esquecer esta linha faz a ordem voltar a importar
-                q.cor[y, x] = cor
-
-testar(meu_triangulo)
-
-# Exercício 3
-def meu_mapa(q):
-    cinza = np.ones((q.altura, q.largura))
-    tem = np.isfinite(q.z)
-    menor, maior = q.z[tem].min(), q.z[tem].max()
-    cinza[tem] = .85 * (q.z[tem] - menor) / (maior - menor)
-    return cinza
-
-testar_mapa(meu_mapa)
-
-# Desafio: uma solução
-def desenhar_linha(q, a, b, cor=(.11, .11, .11), folga=.0005):
-    n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) + 1
-    for i in range(n + 1):
-        x, y, z = (a[c] + i * (b[c] - a[c]) / n for c in range(3))
-        x, y = int(x), int(y)
-        if 0 <= x < q.largura and 0 <= y < q.altura and z - folga <= q.z[y, x]:
-            q.cor[y, x] = cor
-
-def aramado(pecas, esconder, folga=.0005, largura=480, altura=320):
-    q = Quadro(largura, altura)
-    telas = [(projetar(v, OLHO_PRACA, ALVO_PRACA, 42, largura, altura), faces) for v, faces, _ in pecas]
-    if esconder:
-        for tela, faces in telas:
-            desenhar(q, tela, faces, [(1, 1, 1)] * len(faces))      # só para preencher q.z
-    for tela, faces in telas:
-        for i, j in arestas(faces):
-            desenhar_linha(q, tela[i], tela[j], folga=folga)
-    return q
-
-fig, eixos = plt.subplots(1, 2, figsize=(14, 5))
-for ax, esconder in zip(eixos, (False, True)):
-    ax.imshow(aramado(praca(), esconder).imagem()); ax.axis("off")
-plt.show()
