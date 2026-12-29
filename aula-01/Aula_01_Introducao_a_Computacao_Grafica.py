@@ -2,7 +2,7 @@
 
 # Aula 01: Introdução à Computação Gráfica
 
-# 1. Uma imagem é uma tabela de números
+# Parte 1: uma imagem é uma tabela de números
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -29,7 +29,7 @@ cinza = np.array([
 
 mostrar(cinza, "3 linhas e 3 colunas")
 
-# 2. Uma cor são três números
+# Parte 2: uma cor são três números
 
 def mostrar_cor(r, g, b):
     quadro = np.zeros((1, 1, 3), dtype=np.uint8)
@@ -45,7 +45,7 @@ mostrar_cor(50, 180, 230)   # mude aqui
 # Escreva aqui as suas três tentativas
 mostrar_cor(255, 0, 0)
 
-# 3. Quantos números cabem em uma foto?
+# Parte 3: quantos números cabem em uma foto?
 
 telas = {"HD": (1280, 720), "Full HD": (1920, 1080), "QHD": (2560, 1440), "4K": (3840, 2160)}
 
@@ -58,7 +58,7 @@ for nome, (largura, altura) in telas.items():
 print()
 print("4K dividido por Full HD:", (3840 * 2160) / (1920 * 1080))
 
-# 4. Onde fica cada pixel
+# Parte 4: onde fica cada pixel
 
 imagem = np.full((4, 6, 3), 255, dtype=np.uint8)   # 4 linhas, 6 colunas, fundo branco
 
@@ -80,7 +80,7 @@ cantos = np.full((8, 8, 3), 255, dtype=np.uint8)
 
 mostrar(cantos, "quatro cantos")
 
-# 5. Como um triângulo vira pixels
+# Parte 5: como um triângulo vira pixels
 
 def lado(a, b, p):
     """Positivo se p está de um lado da reta que vai de a até b, negativo se está do outro."""
@@ -112,7 +112,7 @@ assert len(pintados) == 11
 
 # Escreva aqui
 
-# 6. A caneca dos slides
+# Parte 6: a caneca dos slides
 
 #@title Funções da caneca (execute uma vez)
 def unitario(v):
@@ -204,15 +204,3 @@ plt.show()
 # Exercício 4 (desafio)
 
 # Escreva aqui
-
-# Gabarito
-
-# Exercício 2
-cantos = np.full((8, 8, 3), 255, dtype=np.uint8)
-for x, y in [(0, 0), (7, 0), (0, 7), (7, 7)]:   # o último índice é 7, não 8
-    cantos[y, x] = (200, 50, 31)
-mostrar(cantos, "quatro cantos")
-
-# Exercício 3
-maior, pintados10 = rasterizar((10, 10), (64, 22), (22, 48), 80, 60)
-mostrar(maior, f"{len(pintados10)} pixels")
