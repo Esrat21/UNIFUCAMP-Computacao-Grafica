@@ -5,10 +5,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def unitario(v):
     """Aula 8: mesma direção, tamanho 1."""
@@ -270,49 +267,3 @@ mostrar([bola_iluminada(brilho=30)] + blinn, ["Phong, 30", "Blinn, 30", "Blinn, 
 
 faixa = Image.fromarray(np.hstack([np.array(p) for p in partes]))
 faixa.save("parcelas.png")
-
-# Gabarito
-
-# Exercício 1. L = (0,8; 0,6; 0), então n . L = 0,6
-# ambiente 0,2 e difusa 0,75 x 0,6 = 0,45: 0,65 x (1; 0,5; 0) = (0,65; 0,325; 0)
-# especular 0,4 x 0,6 elevado a 4 = 0,4 x 0,13 = 0,05 em cada canal
-conferir_papel(.6, (-.8, .6, 0), .6, (.70, .38, .05), (.2, .1, 0))
-
-# Exercício 2
-def minha_reflexao(ponto, n, cor, olho, luz, ka=.25, kd=.75, ks=.4, brilho=30):
-    n = unitarios(n)
-    L = unitarios(np.asarray(luz) - ponto)
-    V = unitarios(np.asarray(olho) - ponto)
-    cor = np.asarray(cor, dtype=float)
-    nl = escalar(n, L)
-    R = 2 * nl * n - L
-    ambiente = ka * cor
-    difusa = kd * np.maximum(nl, 0) * cor
-    especular = np.where(nl > 0, ks * np.maximum(escalar(R, V), 0) ** brilho, 0)
-    return ambiente + difusa + especular
-
-testar(minha_reflexao)
-
-# Exercício 3
-def minha_atenuacao(d, alcance):
-    return 1 / (1 + (d / alcance) ** 2)
-
-testar_atenuacao(minha_atenuacao)
-
-# Desafio: uma solução
-def meu_holofote(ponto, luz, direcao, graus):
-    L = unitarios(np.asarray(luz) - ponto)
-    return (escalar(-L, unitario(direcao)[None]) >= np.cos(np.radians(graus))).astype(float)
-
-pontos, normais, dentro = chao(360)
-def lampada(luz, cor_luz, alcance):
-    d = np.linalg.norm(np.asarray(luz) - pontos, axis=1, keepdims=True)
-    return reflexao(pontos, normais, (.9, .9, .9), (0, 9, 0), luz, ka=0, kd=1, ks=0, cor_luz=cor_luz) * atenuacao(d, alcance)
-
-palco = .06 * np.ones(3)                                                  # ambiente, uma vez só
-palco = palco + lampada((-2.2, 1.5, -1.5), (3, .7, .5), 1.6)              # lâmpada vermelha
-palco = palco + lampada((2.2, 1.5, -1.5), (.5, 1, 3), 1.6)                # lâmpada azul
-foco = (0, 5, 3)
-palco = palco + lampada(foco, (1.6, 1.5, 1.2), 6) * meu_holofote(pontos, foco, np.subtract((0, 0, 1), foco), 14)
-display(pintar(palco, dentro))
-print(f"maior valor: {palco.max():.2f}. Pontos cortados em 1: {100 * (palco > 1).any(axis=1).mean():.0f}%")

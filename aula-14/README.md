@@ -10,7 +10,7 @@ Quando a esfera gira, o brilho de Gouraud (à esquerda) pisca. O de Phong fica p
 
 | Arquivo | O que é |
 |---|---|
-| [Caderno da aula](Aula_14_Tonalizacao.ipynb) | Código, exercícios e gabarito. Abre no Google Colab |
+| [Caderno da aula](Aula_14_Tonalizacao.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
 | [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
 | [Código em arquivo único](Aula_14_Tonalizacao.py) | Para executar no terminal |
 | [Imagens](imagens) | As três esferas e a animação |

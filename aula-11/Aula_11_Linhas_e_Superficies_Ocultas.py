@@ -7,10 +7,7 @@ from math import cos, sin, tan, radians, pi
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 # Aula 5: transformações no espaço
 def translacao(tx, ty, tz):
@@ -429,19 +426,3 @@ MEU_OLHO, MEU_ALVO, MEU_CAMPO = (3, 2.5, 6), (0, .5, 0), 40
 minha_imagem = pintor(MINHA_CENA, MEU_OLHO, MEU_ALVO, MEU_CAMPO, fundo="white")
 minha_imagem.save("minha_cena_pintada.png")
 display(minha_imagem)
-
-# Gabarito
-
-# Exercício 1: três faces aparecem, três não
-conferir_contas([4, -6, 2, -4, 1, -3])
-
-# Exercício 2
-# A: (1, 4, -8) -> 9     D: (-2, 3, -6) -> 7     B: (0, 3, -4) -> 5     C: (1, 2, -2) -> 3
-def ordenar(lista, olho):
-    return sorted(lista, key=lambda pontos: distancia(pontos, olho), reverse=True)
-
-conferir_ordem("ADBC", ordenar)
-
-# Exercício 3: metade direita da vermelha, azul, amarela, metade esquerda da vermelha
-conferir_corte([1, 2, 3, 0])
-display(pintar_na_ordem(v_cortada, cortadas, cores_cortadas, [1, 2, 3, 0]))

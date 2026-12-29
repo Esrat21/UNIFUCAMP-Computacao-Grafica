@@ -7,10 +7,7 @@ from math import cos, sin, tan, radians, pi
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 # ---------- Aula 05: transformações no espaço ----------
 def translacao(tx, ty, tz):
@@ -314,50 +311,3 @@ def meu_passeio(k, quadros):
 
 passeio = [fotografar(olhar(p, a), campo=c, largura=480, altura=315) for p, a, c in (meu_passeio(k, 24) for k in range(24))]
 passeio[0].save("meu_passeio.gif", save_all=True, append_images=passeio[1:], duration=90, loop=0)
-
-# Gabarito
-
-# Exercício 1: a direita sai com tamanho 0,8 e precisa ser dividida por ele
-conferir_eixos((-.8, -.6, 0), (0, 0, -1), (-.6, .8, 0))
-
-# Exercício 2: uma escolha possível para cada foto
-posicoes = [(-1.7, 1.6, 6.5), (1, 10, 2.5), (2.6, .35, 2.9), (-4.2, 2.4, -4.4)]
-alvos = [(-1.7, 1.2, -1.2), (0, 0, 0), (-.6, .9, -.6), (1.1, .5, 1.1)]
-display(lado_a_lado([fotografar(olhar(p, a), campo=55, largura=400, altura=264) for p, a in zip(posicoes, alvos)]))
-
-# Exercício 3
-def distancia_para(tamanho, campo):
-    return tamanho / (2*tan(radians(campo)/2))
-
-testar_distancia(distancia_para)
-for campo in (70, 40, 12):
-    print(f"campo {campo}: distância {distancia_para(3, campo):.2f}")
-mesmas = lado_a_lado([mesma_fonte(c, distancia_para) for c in (70, 40, 12)], colunas=3)
-mesmas.save("mesma_fonte.png")
-display(mesmas)
-
-# Exercício 4
-def posicao_na_volta(k, quadros, raio, altura):
-    t = 2*pi*k/quadros
-    return (raio*sin(t), altura, raio*cos(t))
-
-testar_volta(posicao_na_volta)
-fotos = dar_a_volta(posicao_na_volta, "volta_na_praca.gif")
-display(lado_a_lado(fotos[::6], colunas=3))
-
-print("Abra o arquivo volta_na_praca.gif para ver a animação.")
-
-def meu_passeio(k, quadros):
-    t = 2*pi*k/quadros
-    raio, altura = 8 + 2*cos(t), 3.6 - 2*cos(2*t)
-    return (raio*sin(t), altura, raio*cos(t)), ALVO, 46 - 8*cos(t)
-
-quadros = 48
-passeio = [fotografar(olhar(p, a), campo=c, largura=480, altura=315) for p, a, c in (meu_passeio(k, quadros) for k in range(quadros))]
-passeio[0].save("passeio.gif", save_all=True, append_images=passeio[1:], duration=90, loop=0)
-display(lado_a_lado(passeio[::8], colunas=3))
-
-p, a, _ = meu_passeio(12, quadros)
-C = olhar(p, a)
-print("quadro 12, câmera em", np.round(p, 2))
-print("direita", C[0, :3].round(2), "| topo", C[1, :3].round(2), "| frente", (-C[2, :3]).round(2))

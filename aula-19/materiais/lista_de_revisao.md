@@ -123,10 +123,10 @@ c) Em que situação o nível 0 é a escolha certa?
 
 **14.** Olhe as figuras.
 
-![Uma feira com banca, jarro, guarda-sol e caixote](imagens/lista_cena.png)
+![Uma feira com banca, jarro, guarda-sol e caixote](../imagens/lista_cena.png)
 
 a) O caixote desta cena é um cubo, e o jarro é redondo. A imagem tem 960 × 720 pixels. O que está errado, e que linha do programa você abriria?
 
-![Três recortes da mesma borda, marcados I, II e III](imagens/lista_amostras.png)
+![Três recortes da mesma borda, marcados I, II e III](../imagens/lista_amostras.png)
 
 b) Os três recortes usam k = 1, k = 2 e k = 4, fora de ordem. Qual é qual? Que pista você usou?

@@ -10,7 +10,7 @@ O mesmo xadrez em um chão de 60 metros cintila ao longe quando a câmera sobe e
 
 | Arquivo | O que é |
 |---|---|
-| [Caderno da aula](Aula_15_Texturas.ipynb) | Código, exercícios e gabarito. Abre no Google Colab |
+| [Caderno da aula](Aula_15_Texturas.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
 | [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
 | [Código em arquivo único](Aula_15_Texturas.py) | Para executar no terminal |
 | [Imagens](imagens) | O pátio e a animação do chão |

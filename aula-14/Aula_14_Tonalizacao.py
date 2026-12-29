@@ -8,10 +8,7 @@ from time import perf_counter
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 def mostrar(imagens, titulos=None, lado=3.9):
     """Mostra imagens lado a lado."""
@@ -563,50 +560,3 @@ display(par)
 
 # as três esferas do começo do caderno
 Image.fromarray(np.hstack([np.asarray(x.imagem()) for x in (constante, gouraud, phong)])).save("tres_esferas.png")
-
-# Gabarito
-
-# Exercício 1
-# a) 0,25 x 0,8 + 0,25 x 0,4 + 0,5 x 0,2 = 0,2 + 0,1 + 0,1
-# b) a soma é (0; 1,6; 0). Dividida por 1,6: (0, 1, 0)
-# c) a soma é (1, 1, 1), de tamanho raiz de 3 = 1,73
-conferir_papel(.4, (0, 1, 0), (.58, .58, .58))
-
-# Exercício 2
-def minhas_normais(v, faces):
-    n = np.zeros((len(v), 3))
-    for f in faces:
-        for i in f:
-            n[i] += normal(v, f)
-    return n / np.linalg.norm(n, axis=1, keepdims=True)
-
-testar_normais(minhas_normais)
-
-# Exercício 3
-# a) 0,5 x 0,5 + 0,5 x 0,5 = 0,5 (o brilho nos vértices é quase zero: 0,4 x 0,28 elevado a 4)
-# b) 0,5 x (-0,6; 0,8; 0) + 0,5 x (0,6; 0,8; 0) = (0; 0,8; 0), de tamanho 0,8
-# c) (0, 1, 0): n . L = 1 e R . V = 1, então 0,1 + 0,5 + 0,4 = 1
-conferir_aresta(.5, (0, .8, 0), .8, 1.0)
-
-# Exercício 4
-def meu_pintar(a):
-    return reflexao(a[:, :3], a[:, 3:], LARANJA, OLHO, LUZ)
-
-testar_pintar(meu_pintar)
-
-# Desafio: uma solução
-def alisar(v, faces, limite=50):
-    v2, faces2 = separar(v, faces)
-    da_face = [normal(v, f) for f in faces]
-    vizinhas = {}                                   # vértice original: faces que o usam
-    for k, f in enumerate(faces):
-        for i in f:
-            vizinhas.setdefault(i, []).append(k)
-    normais = []
-    for k, f in enumerate(faces):
-        for i in f:
-            normais.append(sum(da_face[j] for j in vizinhas[i] if da_face[k] @ da_face[j] >= cos(radians(limite))))
-    return v2, faces2, unitarios(np.array(normais))
-
-mostrar([foto_da_taca(12, "phong"), foto_da_taca(12, "phong", lambda v, f: alisar(v, f, 50)), foto_da_taca(12, "phong", lambda v, f: alisar(v, f, 20))],
-        ["média de todas", "limite de 50°", "limite de 20°"])

@@ -7,10 +7,7 @@ from math import cos, sin, tan, radians, pi
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 # ---------- Aula 05: transformações no espaço ----------
 def translacao(tx, ty, tz):
@@ -311,44 +308,3 @@ lugares = [LUGAR]          # troque pela sua lista de matrizes
 rua = fotografar_casas(perspectiva(60, 640/420, 1, 60), lugares)
 rua.save("minha_rua.png")
 display(rua)
-
-# Gabarito
-
-# Exercício 1
-conferir_papel([(1, 1), (1, 1), (-1, -1), (0, 2.4)],
-               [(.5, .5), (.25, .25), (-.25, -.25), (0, .8)])
-
-# Exercício 2
-def ponto_de_fuga(direcao):
-    dx, dy, dz = direcao
-    if dz == 0:
-        return None
-    return (dx / -dz, dy / -dz)
-
-testar_fuga(ponto_de_fuga)
-
-# Exercício 3: as três coordenadas, e não só x e y
-def dentro(M, ponto):
-    return np.all(np.abs(aplicar(M, [ponto])[0]) <= 1)
-
-testar_dentro(dentro)
-
-def altura_em_pixels(projecao, lugar, altura=420):
-    """Do chão à ponta do telhado, no meio da casa."""
-    pe, ponta = aplicar(para_tela(640, altura) @ projecao @ lugar, [(0, 0, 0), (0, 2.5, 0)])
-    return pe[1] - ponta[1]
-
-DISTANCIAS = (6, 10, 14, 18, 24)
-lugares = [translacao(lado*3, -1.7, -d) for d in DISTANCIAS for lado in (-1, 1)]
-projecoes = {"rua_paralela": paralela(7*640/420, 7, 1, 60), "rua_perspectiva": perspectiva(60, 640/420, 1, 60)}
-
-for nome, projecao in projecoes.items():
-    rua = fotografar_casas(projecao, lugares)
-    if nome == "rua_perspectiva":                       # a rua segue (0, 0, -1), então foge para (0, 0)
-        x, y = aplicar(para_tela(640, 420), [(0, 0, 0)])[0][:2]
-        ImageDraw.Draw(rua).ellipse((x - 7, y - 7, x + 7, y + 7), outline="#2B6CB0", width=4)
-    rua.save(nome + ".png")
-    display(rua)
-    primeira, ultima = (altura_em_pixels(projecao, lugares[i]) for i in (0, -1))
-    print(f"{nome}: primeira {primeira:.1f} px, última {ultima:.1f} px, razão {primeira/ultima:.2f}")
-print(f"razão das distâncias: {DISTANCIAS[-1]/DISTANCIAS[0]:.2f}")

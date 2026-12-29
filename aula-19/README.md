@@ -1,6 +1,6 @@
-# Aula 19: devolutiva e revisão
+# Aula 19: Devolutiva e revisão
 
-Hoje a turma liga defeitos de imagem à linha do código que os causou e resolve questões curtas sobre as aulas 11 a 16.
+Ligar defeitos de imagem à linha do código que os causou e resolver questões curtas sobre as aulas 11 a 16.
 
 ![A cena da feira com três defeitos](imagens/feira_com_defeitos.png)
 
@@ -8,17 +8,17 @@ Compare com a cena certa. Quantos defeitos você acha, e que linha abriria para 
 
 ![A cena da feira sem defeitos](imagens/feira_certa.png)
 
-## Arquivos
-
-| Arquivo | Para que serve |
+| Arquivo | O que é |
 |---|---|
-| [Lista de revisão](lista_de_revisao.md) | 14 questões curtas, por tema. Também em [PDF](lista_de_revisao.pdf), para imprimir |
+| [Lista de revisão](materiais/lista_de_revisao.md) | 14 questões curtas, por tema. Também em [PDF](materiais/lista_de_revisao.pdf), para imprimir |
+| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Imagens](imagens) | A cena com e sem defeitos |
 
 ## Como estudar com a lista
 
 1. Comece pelo tema em que a questão feita em aula travou.
 2. Escreva a conta inteira, mesmo quando o resultado parecer óbvio.
-3. Compare com o gabarito, que entra nesta pasta depois da aula. Procure a primeira linha que não bate.
+3. Compare com a conta de um colega e procurem a primeira linha que não bate.
 4. Refaça a questão no dia seguinte, sem olhar.
 
 ## Seis testes para achar um defeito

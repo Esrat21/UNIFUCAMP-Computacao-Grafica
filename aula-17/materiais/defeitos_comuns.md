@@ -1,8 +1,8 @@
 # Defeitos comuns: sintoma, causa e conserto
 
-As figuras são a cena do professor, da Aula 17, estragada de propósito, com uma troca por vez. Esta é a versão certa:
+As figuras são uma cena pronta, estragada de propósito, com uma troca por vez. Esta é a versão certa:
 
-![Base de lançamento com foguete, galpão, caixa e antena](imagens/defeito_00_certo.png)
+![Base de lançamento com foguete, galpão, caixa e antena](../imagens/defeito_00_certo.png)
 
 Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem objetos da lista, um por vez, até o defeito sumir: o último que saiu é o suspeito.
 
@@ -10,7 +10,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 1. Falta uma parede
 
-![O galpão sem a parede da direita](imagens/defeito_01_face_invertida.png)
+![O galpão sem a parede da direita](../imagens/defeito_01_face_invertida.png)
 
 - **Sintoma:** dá para ver através do objeto, ou uma face some conforme a câmera anda.
 - **Causa:** a face está no sentido horário. `desenhar` acha que ela está de costas e pula.
@@ -18,7 +18,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 2. O objeto do avesso
 
-![O galpão visto por dentro](imagens/defeito_02_malha_do_avesso.png)
+![O galpão visto por dentro](../imagens/defeito_02_malha_do_avesso.png)
 
 - **Sintoma:** aparece o interior, e o lado claro fica trocado. O chão pode cintilar por baixo.
 - **Causa:** todas as faces estão no sentido horário, ou a matriz tem uma escala negativa, que espelha a malha.
@@ -28,7 +28,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 3. O objeto afundou no chão
 
-![A caixa com metade para baixo do piso](imagens/defeito_03_enterrada.png)
+![A caixa com metade para baixo do piso](../imagens/defeito_03_enterrada.png)
 
 - **Sintoma:** falta a parte de baixo. No caso contrário, o objeto flutua.
 - **Causa:** `cubo()` tem a origem no centro. Com altura 0.9 e `y = 0`, metade fica abaixo do chão.
@@ -36,7 +36,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 4. O objeto foi parar em outro lugar
 
-![A antena no alto do foguete](imagens/defeito_04_ordem_das_matrizes.png)
+![A antena no alto do foguete](../imagens/defeito_04_ordem_das_matrizes.png)
 
 - **Sintoma:** a posição não é a que vocês escreveram.
 - **Causa:** `escala(...) @ translacao(...)`. A translação acontece primeiro e a escala multiplica o deslocamento. A antena deveria estar em x = 2.6 e foi para 2.6 × 0.05 = 0.13.
@@ -44,7 +44,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 5. A cena ficou larga demais
 
-![Foguete e caixa esticados na horizontal](imagens/defeito_10_achatada.png)
+![Foguete e caixa esticados na horizontal](../imagens/defeito_10_achatada.png)
 
 - **Sintoma:** o que era redondo ficou oval, e o cubo parece um tijolo.
 - **Causa:** a proporção passada para `perspectiva` não é a da imagem.
@@ -52,7 +52,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 6. O chão some ou aparece onde não devia
 
-![Câmera dentro da cena, com um pedaço do piso no horizonte](imagens/defeito_13_atras_da_camera.png)
+![Câmera dentro da cena, com um pedaço do piso no horizonte](../imagens/defeito_13_atras_da_camera.png)
 
 - **Sintoma:** falta o chão perto da câmera, surgem pedaços soltos, ou o programa para e avisa que há um vértice atrás da câmera.
 - **Causa:** parte de um objeto está atrás da câmera. A divisão por w não funciona para esses pontos.
@@ -62,7 +62,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 7. O que está atrás aparece na frente
 
-![A aleta sobre a caixa e o galpão sobre o foguete](imagens/defeito_05_sem_z.png)
+![A aleta sobre a caixa e o galpão sobre o foguete](../imagens/defeito_05_sem_z.png)
 
 - **Sintoma:** a imagem muda quando a ordem da lista muda.
 - **Causa:** falta comparar o z, ou falta guardar o z depois de pintar.
@@ -72,7 +72,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 8. O redondo saiu em faixas
 
-![Foguete com as faces aparentes](imagens/defeito_06_facetado.png)
+![Foguete com as faces aparentes](../imagens/defeito_06_facetado.png)
 
 - **Sintoma:** dá para contar as faces de uma peça que deveria ser lisa.
 - **Causa:** o objeto está com o modo `"constante"`.
@@ -80,7 +80,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 9. Tudo branco
 
-![Foguete e piso estourados](imagens/defeito_07_estourada.png)
+![Foguete e piso estourados](../imagens/defeito_07_estourada.png)
 
 - **Sintoma:** áreas grandes sem nenhum detalhe, todas no branco ou em uma cor viva só.
 - **Causa:** a soma passou de 1 e foi cortada. Aqui, `ka=.8` e `kd=1.0`.
@@ -90,7 +90,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 10. A textura está de cabeça para baixo
 
-![A caixa com as setas para baixo](imagens/defeito_08_textura_invertida.png)
+![A caixa com as setas para baixo](../imagens/defeito_08_textura_invertida.png)
 
 - **Sintoma:** letras, setas ou janelas invertidas.
 - **Causa:** os pares (u, v) começam pelo canto errado. O v cresce para cima, e as linhas da imagem crescem para baixo.
@@ -98,7 +98,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 11. A textura entorta no meio da face
 
-![As juntas do piso quebradas e o círculo deformado](imagens/defeito_09_sem_perspectiva.png)
+![As juntas do piso quebradas e o círculo deformado](../imagens/defeito_09_sem_perspectiva.png)
 
 - **Sintoma:** linhas retas quebram na diagonal da face. Em objetos pequenos quase não se vê, e no piso é evidente.
 - **Causa:** o (u, v) foi misturado sem dividir por w.
@@ -108,7 +108,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 12. Calculou 16 vezes mais e continua com degraus
 
-![Bordas em degrau, mesmo com k = 4](imagens/defeito_11_reducao_sem_media.png)
+![Bordas em degrau, mesmo com k = 4](../imagens/defeito_11_reducao_sem_media.png)
 
 - **Sintoma:** a imagem com k = 4 é quase igual à imagem sem.
 - **Causa:** a redução escolhe um pixel de cada bloco, com `[::k, ::k]` ou `NEAREST`, e joga os outros fora.
@@ -116,7 +116,7 @@ Procurem a figura parecida com o problema de vocês. Se nenhuma servir, tirem ob
 
 ### 13. A cena encolheu para um canto
 
-![A cena pequena, no alto à esquerda](imagens/defeito_12_canto.png)
+![A cena pequena, no alto à esquerda](../imagens/defeito_12_canto.png)
 
 - **Sintoma:** com k = 1 está certo. Com k = 4, a cena ocupa um pedaço da imagem.
 - **Causa:** `para_tela` recebeu 320 e 240, e o quadro tem 1280 × 960.

@@ -8,10 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from PIL import Image, ImageDraw, ImageFont
-
-def display(imagem):
-    """No terminal, mostra a imagem em uma janela."""
-    plt.imshow(imagem); plt.axis("off"); plt.show()
+from IPython.display import display
 
 EIXO_X, EIXO_Y, EIXO_Z = "#C8321F", "#2F7D4F", "#2B6CB0"
 
@@ -338,7 +335,8 @@ quadros[0].save("braco.gif", save_all=True, append_images=quadros[1:], duration=
 ver(braco(20, -35, -75), **cena, nitidez=2).save("braco.png")
 print(len(quadros), "quadros salvos em braco.gif")
 
-print("Abra o arquivo braco.gif para ver a animação.")
+from IPython.display import Image as Animacao
+display(Animacao("braco.gif"))
 
 # Exercício 3 (médio): abra o baú
 
@@ -376,22 +374,3 @@ def matriz_da_garra(base, ombro, cotovelo):
 
 SOLTO = matriz_da_garra(20, -35, -110) @ translacao(0, 0.5, 0) @ escala(0.8, 0.8, 0.8)     # a pose em que soltou
 display(ver(braco(-20, 0, -75, segura=False) + dado(SOLTO), **cena))
-
-# Gabarito
-
-# Exercício 1
-conferir_papel(a=(3, 2, 2), b=(2, 2, 9), c=(1, -3, 2), d=(3, 2, -1), e=(-2, 1, 3))
-
-# Exercício 2: a matriz da direita age primeiro
-def em_torno(cx, cy, cz, M):
-    return translacao(cx, cy, cz) @ M @ translacao(-cx, -cy, -cz)
-
-testar(em_torno)
-mostrar_porta(em_torno(1, 0, 0, rotacao_y(-100)))
-
-print(onde_esta_a_garra(0, 0, -90))
-
-# Exercício 3: em torno de x, um ângulo positivo levaria o z para baixo. Por isso o sinal é negativo
-ABRIR = em_torno(0, 1, -0.6, rotacao_x(-70))
-conferir_tampa(ABRIR)
-display(ver([bloco(CAIXA, "#955E39"), bloco(ABRIR @ TAMPA, "#C18B50")], centro=(0, 1.1, 0), tamanho=4.2, eixos=2, chao=6))
