@@ -7,7 +7,7 @@ Girar, posicionar e articular cubos em 3D com matrizes 4×4.
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_05_Transformacoes_no_Espaco.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1Rni41XeeIqVyXgiwzfU3vt8QpMyqZqCNT20fjyXIoAg/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_05_Transformacoes_no_Espaco.py) | Para executar no terminal |
 | [Imagens](imagens) | O braço parado e em movimento |
 

@@ -7,7 +7,7 @@ Programar uma tabela de profundidade que decide, pixel por pixel, o que está na
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_12_Z_Buffer.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1Q4Bp0VZOvlJDdRTJFuDgvUl3QAyt06CoZYayp8KtonY/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_12_Z_Buffer.py) | Para executar no terminal |
 | [Imagens](imagens) | A praça e o mapa de profundidade |
 

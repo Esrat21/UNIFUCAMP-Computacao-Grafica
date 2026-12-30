@@ -1,6 +1,6 @@
 # Computação Gráfica
 
-Material das aulas de Computação Gráfica da UNIFUCAMP. Cada aula tem uma pasta com os slides, as imagens e, quando há código, um caderno em Python. As aulas de avaliação têm só uma página, com o que cai e como estudar.
+Material das aulas de Computação Gráfica da UNIFUCAMP. Cada aula tem uma pasta com o link dos slides, as imagens e, quando há código, um caderno em Python. As aulas de avaliação têm só uma página, com o que cai e como estudar.
 
 ![Três moinhos feitos com o mesmo desenho, na Aula 04](aula-04/imagens/moinhos.png)
 

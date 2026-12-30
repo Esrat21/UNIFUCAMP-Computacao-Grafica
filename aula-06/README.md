@@ -7,7 +7,7 @@ Descrever um objeto por vértices e faces, conferir se a malha está fechada e c
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_06_Modelos_Poliedrais_e_Malhas.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/17CNll4mq5OMxVvjI-mwHh8pwrMO68909t7SuwxvLXPA/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_06_Modelos_Poliedrais_e_Malhas.py) | Para executar no terminal |
 | [Imagens](imagens) | A mesma taça com três quantidades de lados |
 

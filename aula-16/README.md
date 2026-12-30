@@ -9,7 +9,7 @@ Descobrir por que bordas retas viram degraus e por que um piso xadrez inventa cu
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_16_Serrilhado_e_Anti_Serrilhado.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1V2PS4-fzr34DtkF70zF4UCMxJnlXo5zErEfGdRHOW4E/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_16_Serrilhado_e_Anti_Serrilhado.py) | Para executar no terminal |
 | [Imagens](imagens) | A comparação sem e com anti-serrilhado |
 

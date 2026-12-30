@@ -11,7 +11,7 @@ Compare com a cena certa. Quantos defeitos você acha, e que linha abriria para 
 | Arquivo | O que é |
 |---|---|
 | [Lista de revisão](materiais/lista_de_revisao.md) | 14 questões curtas, por tema. Também em [PDF](materiais/lista_de_revisao.pdf), para imprimir |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/16mA5Bc46tzbD35pZQ4DT0dAYxPWi0D3PJp9Lyp3Kozk/edit) | Apresentação da aula, no Google Slides |
 | [Imagens](imagens) | A cena com e sem defeitos |
 
 ## Como estudar com a lista

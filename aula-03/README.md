@@ -7,7 +7,7 @@ Descobrir como uma reta vira pixels, escrever o algoritmo DDA e montar uma ilha 
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_03_Primitivas_e_Rasterizacao_2D.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1_tW87jf74zGbSNJZBHpglPMBPArBKS0UHzDjtPQSuPA/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_03_Primitivas_e_Rasterizacao_2D.py) | Para executar no terminal |
 | [Imagens](imagens) | A ilha pronta e cada etapa |
 
