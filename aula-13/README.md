@@ -7,7 +7,7 @@ Calcular a cor de um ponto iluminado, primeiro no papel e depois no código, com
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_13_Luz_e_Reflexao.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1rJ_RvrU6FLoH4qPrCayTlqOE_ailBkp21XngUR5aY40/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_13_Luz_e_Reflexao.py) | Para executar no terminal |
 | [Imagens](imagens) | As parcelas da luz, separadas e somadas |
 

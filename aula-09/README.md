@@ -7,7 +7,7 @@ Juntar malhas, matrizes, câmera e perspectiva em uma cena com três objetos, e 
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_09_Cena_3D_em_Aramado.ipynb) | Código, exercícios, esqueleto do trabalho e revisão das aulas 1 a 9. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1ITdUuhM2wH6uZ4vRTDABnqF_KT097cnVX_ALVb_rGr0/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_09_Cena_3D_em_Aramado.py) | Para executar no terminal |
 | [Imagens](imagens) | O porto e o casco com os vértices numerados |
 

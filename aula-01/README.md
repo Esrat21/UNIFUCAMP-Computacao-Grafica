@@ -7,7 +7,7 @@ Como uma lista de números vira uma imagem na tela. A aula inteira acompanha uma
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_01_Introducao_a_Computacao_Grafica.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/10A1XLjsga8cNIJ0PIJyaMhBovZ703ammIY-5HVsnobE/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_01_Introducao_a_Computacao_Grafica.py) | Para executar no terminal |
 | [Programa da caneca](caneca.py) | O que calculou as figuras dos slides, com rasterização e ray tracing |
 | [Imagens](imagens) | A caneca pronta |

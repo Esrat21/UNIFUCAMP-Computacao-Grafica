@@ -6,7 +6,7 @@ Cada dupla apresenta a própria cena 3D e responde a uma pergunta sobre o códig
 
 | Arquivo | O que é |
 |---|---|
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1ynQGbcmX_TMTPJtC2aM1bEy9swd5zPeGkuGbnwtAgE8/edit) | Apresentação da aula, no Google Slides |
 | [Imagens](imagens) | A cena de exemplo dos slides |
 
 O que entregar está no enunciado do trabalho, que você recebeu do professor.

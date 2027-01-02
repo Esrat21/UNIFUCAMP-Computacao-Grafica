@@ -9,7 +9,7 @@ Passar uma casa de três números por ponto para dois, com raios paralelos e com
 | Arquivo | O que é |
 |---|---|
 | [Caderno da aula](Aula_07_Projecoes.ipynb) | Código, exercícios e desafio. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1qZn1t8KZE8ndNcQWz58GRmw78AiV86Ofq-GBLc6znzA/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_07_Projecoes.py) | Para executar no terminal |
 | [Imagens](imagens) | A casa dos dois jeitos e a rua do desafio |
 

@@ -7,7 +7,7 @@ Terminar a cena da dupla, trocar o caderno com outra dupla e corrigir o que a re
 | Arquivo | O que é |
 |---|---|
 | [Caderno de conferência](Aula_17_Conferencia.ipynb) | Executa o caderno da dupla do zero e diz o que falta. Abre no Google Colab |
-| [Slides](apresentacao.pdf) | Apresentação da aula, em PDF |
+| [Slides](https://docs.google.com/presentation/d/1cvOlYi31IYinHsMrEXqADS1bXZnfM1VODUQClq2B1Zg/edit) | Apresentação da aula, no Google Slides |
 | [Código em arquivo único](Aula_17_Conferencia.py) | A mesma conferência, para executar no terminal |
 | [Defeitos comuns](materiais/defeitos_comuns.md) | Figura, sintoma, causa e conserto |
 | [Ficha de revisão](materiais/ficha_de_revisao.md) | O que observar no caderno da outra dupla |
